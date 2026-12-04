@@ -1,0 +1,22 @@
+*/external*/   
+.AStyle {
+      height: 200px;
+      width: 200px;
+      background-color: pink;
+      margin: 10px;
+      padding: 5px;
+      border-width: 2px;
+      border-color: brown;
+      border-style: dashed;
+  } 
+
+   .CStyle {
+       height: 200px;
+       width: 200px;
+       background-color: pink;
+       margin: 10px;
+       padding: 5px;
+       border-width: 2px;
+       border-color: brown;
+       border-style: dashed;
+   }

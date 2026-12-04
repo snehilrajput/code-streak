@@ -1,0 +1,42 @@
+.SocialMediaicon{
+height: 50px;
+width: 50px;
+}
+
+.ContentPlaceholder{
+    width: 98%;
+    /* border: 5px solid blue; */
+    /* above line about border is shorthand syntax for below 3 line  */
+    border-width: 5px;
+    border-style: solid;
+    border-color: blue;
+    margin: 5px;
+}
+
+.AdImage{
+    height: 50px; 
+    width: 100%;
+     background-color : rgb(240, 150, 15) ;
+
+}
+
+.Adcontainer
+{
+    height: 50px;
+    width: 50px;
+}
+
+.logo{
+    height: 100px;
+    width: 100px;
+}
+
+.Container
+{
+    margin: 10px;
+    width : 98%;
+    background-color: aliceblue;
+    height : 100%;
+    border : 5px black solid;
+    padding: 5px";
+}

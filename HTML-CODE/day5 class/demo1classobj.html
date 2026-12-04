@@ -1,0 +1,35 @@
+
+//1.creating class by literal syntax
+
+<html>
+    <head>
+        <title>Document</title>
+    </head>
+<body>
+<script>
+    function Print()
+{
+    console.log("hi");
+
+}
+
+
+var emp ={
+    no:10,
+    name:"snehil",
+    address:"pune",
+    Print:function()
+    {
+        console.log(this.no+this.name+this.address);
+    },
+};
+
+
+var emp1 = {};
+emp1.__proto__ = emp;
+<!-- emp1.name ="xys"; -->
+emp1.Print();
+
+</script>
+</body>
+</html>

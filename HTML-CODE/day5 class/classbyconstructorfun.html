@@ -1,0 +1,29 @@
+//create constructor function syntax
+
+<html>
+    <head>
+        <title>constructor function</title>
+            <body>
+            <script>
+var person = function(no, name , address)
+{
+    this.no = no;
+    this.name = name;
+    this.address = address;
+    this.print = function()
+    {
+        console.log(this.no+this.name+this.address);
+
+    };
+};
+ var p1 = new person(10 , "snehil", "pune");
+ var p2 = new person(20, "sourav", "dehli");
+
+ p1.print();
+ p2.print();
+ 
+ </script>
+ </body>
+ </html>
+
+

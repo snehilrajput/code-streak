@@ -4,6 +4,7 @@
 
 int main()
 {
+    //hardcode values;
     FlightTicket *ptr;
 
     ptr = new Economy("snehil", "MA-101", 2000, 100, 200, 500);
@@ -28,6 +29,34 @@ int main()
     ptr->printBoardingPass();
 
     delete ptr;
+
+
+//array of object 
+// FlightTicket **ptr;
+// int nop;
+// cout <<"enter the number of passenger :" <<endl;
+// cin>> nop;
+// string passenger;
+// string flight_no;
+// double basefare;
+// double extraBagFeePerKg;
+// double seatSelectionFee;
+// double excessBaggageCharges;
+// double conciergeServiceFee;
+// double flatOversizePenalty;
+
+// ptr = new FlightTicket *[nop];
+// for(int i = 0; i<nop; i++)
+// {
+//     cout<<"1.Firstclass 2.Business 3.Economy"<<endl;
+//     int choice = 0;
+//     cout<<"enter choice "
+
+
+
+
+
+
 
  return 0;
 

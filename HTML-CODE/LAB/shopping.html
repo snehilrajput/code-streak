@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Web Page</title>
+    <link rel="stylesheet" href="css/common.css">
+</head>
+
+<body>
+
+    <div id="container" 
+    class="Container"
+   >
+    <img src="image/logo.png"
+    class="logo"
+    alt="iascd shopping mall"
+    />
+
+    <hr/>
+    <a href="shopping.html">Go shopping</a> | &nbsp;&nbsp;
+    <a href="billing.html">Billing</a>| &nbsp;&nbsp;
+    <a href="about.html">About us</a> | &nbsp;&nbsp;
+    <hr/>
+    <div id="adDiv"
+     class="Adcontainer">
+
+        <img src="#" class="AdImage" alt="Advertisement"/>
+    </div>
+    <hr/>
+    <input type="button" value="check out" id=" btnCheckOut" onclick="Checkout()"/>
+    <hr/>
+
+
+    <div 
+    id="pageContentPlaceHolder" 
+    class="ContentPlaceholde">
+<div>
+
+    </div>
+    <hr/>
+    <center>
+        <h4>Developed by iascd 2026</h4> 
+    <a href="linkedin.com">
+        <img src="image/linkedin.png" 
+        alt=" LinkedIn page link" 
+        class="SocialMediaicon">
+    </a>
+&nbsp;&nbsp;
+
+ <a href="intagram.com">
+        <img src="image/insta.png" 
+        alt="Instagram page link"
+        class="SocialMediaicon">
+    </a>
+&nbsp;&nbsp;
+
+
+ <a href="facebook.com">
+        <img src="image/fb.png" 
+        alt="Facebook page link"
+        class="SocialMediaicon">
+    </a>
+&nbsp;&nbsp;
+</center>
+<hr/>
+    </div>
+<script>
+    var helper = new XMLHttpRequest();
+
+
+    function GetProduct(){
+        helper.onreadystatechange = UponReadyStateChange;
+        helper.open("GET" ,"http://dummyjson.com/products");
+        helper.send();
+    }
+
+    function UponReadyStateChange()
+    {
+        debugger;
+        if(helper.readyState == 4 && helper.status == 200)
+    {
+        var responseFromServer = JSON.parse(helper.responseText);
+        var products = responseFromServer.products; 
+
+        var refTopageContentPlaceHolder =  document.getElementById("pageContentPlaceHolder");
+
+        for(i=0 ;i< products.length ; i++)
+    {
+        var product = products[i];  
+        var productUI = ` <div style="width: 98% ; border: 2px black solid; ">
+        <table border="1" style="width: 98%; margin: 5px;">
+            <tbody>
+                <tr>
+                    <td style="width: 100px;">
+                        <img 
+                        src="${product.thumbnail}"
+                        alt="${product.title}"
+                        style="height: 100px ; width: 100px;"/>
+                        
+                    </td>
+
+                    <td>
+                    <table border="1" style="width: 50%;">
+
+                          <tr>
+                            <td style="font-weight: bolder; width: 200px;"> Product Id </td>
+                            <td>${product.id}</td>
+                
+                        </tr>
+                        
+                        <tr>
+                            <td style="font-weight: bolder; width: 200px;"> Product </td>
+                            <td>${product.title}</td>
+                            </tr>
+
+                          
+                        <tr>
+                            <td style="font-weight: bolder; width: 150px;"> Desciption</td>
+
+                            <td>
+                                <p>
+                                   ${product.description}
+                                    </p>
+                            </td>
+                            </tr>
+
+                             <tr>
+                            <td style="font-weight: bolder; width: 150px;"> Price </td>
+
+                            <td>${product.price}</td>
+                               
+                        </tr>
+            
+                 <tr>
+                    <td style="font-weight: bolder; width: 200px;">Rating</td>
+
+                    <td>${product.rating}</td>
+
+                    <td style="padding: 10px;">
+                        <input type="button" 
+                        id="btnAdd" 
+                        value="add to cart" 
+                        onclick="AddToCart(${product.id},'${product.title}',${product.price})"/>
+                    </td>
+                        </tr>
+            </tbody>
+            </table>
+            </div>
+            <hr/>
+`;
+
+        refTopageContentPlaceHolder.innerHTML =
+        refTopageContentPlaceHolder.innerHTML + productUI; 
+
+
+    }
+    }
+    }
+
+     
+    var productPurchased = [];
+
+
+    function AddToCart(productId , productName , productPrice)
+    {
+        console.log(
+           `product Id = ${productId}, product Name = ${productName} product Price =${productPrice}`,
+    );
+           productPurchased.push({
+            ID: productId,
+            Title : productName,
+            Price : productPrice,
+           });
+        
+    }      
+    
+    function Checkout()
+    {
+        if(productPurchased.length > 0)    
+    {
+        console.log(productPurchased);
+        localStorage.setItem("productPurchased", JSON.stringify(productPurchased));
+        window.location.href = "billing.html";
+    }
+    else
+    {
+        alert("Buy something atleast!")
+    }
+}
+
+    GetProduct();
+    
+</script>
+</body>
+</html>

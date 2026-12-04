@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Web Page</title>
+    <link rel="stylesheet" href="css/common.css">
+</head>
+
+<body>
+
+    <div id="container" 
+    class="Container">
+
+    <img src="image/logo.png"
+    class="logo"
+    alt="iacsd shopping mall/">
+
+    <hr/>
+    <a href="shopping.html">Go shopping</a> | &nbsp;&nbsp;
+    <a href="billing.html">billing</a>| &nbsp;&nbsp;
+    <a href="about.html">About us</a> | &nbsp;&nbsp;
+    <hr/>
+    <div id="adDiv"
+     class="AdContainer">
+
+        <img src="#" 
+        class="AdContainer" 
+        alt="Advertisement banner placeholder with a blank image area"/>
+    </div>
+    <hr>
+<h2>Your Bill: </h2>
+
+</hr>
+    <hr/>
+
+<div 
+    id="pageContentPlaceHolder" 
+    class="ContentPlaceholder"
+    <center>
+        <table 
+        id="billingTable"
+        border="1" 
+        style="width: 400px; 
+        text-align : center;">
+            
+            <!-- <div id="divtotal" 
+            style="background-color: skyblue;"> -->
+
+            <!-- </div> -->
+            <thead>
+                <tr>
+                    <th>NO</th>
+                    <th>Product name </th>
+                    <th>Product price</th>
+                </tr>
+                </thead>
+                <tbody id="billingtablebody">
+                    
+                        
+                        </tbody>
+
+        </table>
+    </center>>
+<div>
+
+    </div>
+    <hr/>
+    <center><h4>Developed by iascd 2026</h4> 
+    <a href="linkedin.com">
+        <img src="image/linkedin.png" alt=" LinkedIn page"
+         class="SocialMediaicon">
+    </a>
+&nbsp;&nbsp;
+
+ <a href="intagram.com">
+        <img src="image/insta.png" alt="Instagram page"
+        class="SocialMediaicon">
+    </a>
+&nbsp;&nbsp;
+
+
+ <a href="facebook.com">
+        <img src="image/fb.png" alt="Facebook page"
+        class="SocialMediaicon">
+    </a>
+&nbsp;&nbsp;
+</center>
+<hr/>
+    </div>
+<script>
+
+    function ShowBill() {
+
+        var refToDivTotal = document.getElementById("divtotal");
+
+        var productsPurchased = localStorage.getItem("productPurchased");
+
+        if (productsPurchased != null) {
+
+            productsPurchased = JSON.parse(productsPurchased);
+
+            var refToBillingTableBody =
+                document.getElementById("billingtablebody");
+
+            var total = 0;
+
+            for (var i = 0; i < productsPurchased.length; i++) {
+
+                var product = productsPurchased[i];
+
+                total = total + product.price;
+
+                var billedItemUI = `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td>${product.title}</td>
+                        <td>${product.price}</td>
+                    </tr>
+                `;
+
+                refToBillingTableBody.innerHTML =
+                    refToBillingTableBody.innerHTML + billedItemUI;
+            }
+
+            refToDivTotal.innerHTML = `
+                <h2>Please pay: ${total} INR</h2>
+                <input type="button" value="Pay" onclick="Pay()">
+            `;
+
+        }
+        else {
+
+            alert("Buy something at least!");
+
+            window.location.href = "shopping.html";
+        }
+    }
+
+
+    function Pay() {
+
+        alert("Assuming you paid over payment gateway");
+
+        localStorage.removeItem("productPurchased");
+
+        window.location.href = "shopping.html";
+    }
+
+
+    ShowBill();
+
+</script>
+</body>
+</html>
